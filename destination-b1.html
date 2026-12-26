@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Destination B1 | MS HUYEN ENGLISH</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff8f3;color:#17392e;font:1rem/1.65 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:24px}header{margin-top:14px;padding:clamp(22px,5vw,48px);background:#114c38;color:#fff;border-radius:24px}h1{font-size:clamp(2.4rem,8vw,4.4rem);margin:.15em 0;line-height:1.12}section{background:white;border:1px solid #c8e0d4;border-radius:18px;padding:clamp(16px,4vw,32px);margin-top:20px}a{color:#0c6345}header a,button{display:inline-block;background:#c7f6dd;color:#104a37;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}fieldset{border:1px solid #c8e0d4;border-radius:12px;margin:16px 0;padding:12px}legend{font-weight:700}label{display:block;padding:5px}input{margin-right:8px}output{display:block;font-weight:700;margin-top:10px}:focus-visible{outline:3px solid #a85300;outline-offset:3px}</style>
+<main><nav><a href="./">← Về Speaking Library</a></nav><header><p>MS HUYEN ENGLISH</p><h1>Destination B1</h1><p>Bài học thử · Present simple &amp; Present continuous</p><a href="#lesson">Bắt đầu học</a></header>
+<section id="lesson"><h2>Phân biệt hai thì hiện tại</h2><h3>Present simple · Hiện tại đơn</h3><p>Dùng cho thói quen, sự thật và lịch trình cố định. Với <b>he, she, it</b>, thêm <b>-s/-es</b> ở câu khẳng định. Sau <b>does/doesn’t</b>, dùng động từ nguyên mẫu.</p><p lang="en"><i>Mai studies English on Tuesdays. Does she study at home?</i></p><h3>Present continuous · Hiện tại tiếp diễn</h3><p>Dùng <b>am/is/are + V-ing</b> để nói về hành động đang diễn ra hoặc tình huống tạm thời.</p><p lang="en"><i>Mai is studying at the library this week.</i></p><p><b>Lỗi thường gặp.</b> Động từ chỉ trạng thái như <i>know, understand, believe</i> thường dùng ở hiện tại đơn. Ví dụ <i lang="en">I understand the question now.</i></p></section>
+<section><h2>Thực hành</h2><p>Chọn một đáp án cho mỗi câu, rồi nộp bài để xem điểm và giải thích.</p><form id="quiz"><fieldset><legend lang="en">1. My sister usually ___ to school by bus.</legend><label lang="en"><input type="radio" name="q0" value="0" required>goes</label><label lang="en"><input type="radio" name="q0" value="1" required>is going</label><label lang="en"><input type="radio" name="q0" value="2" required>go</label><p class="feedback" hidden></p></fieldset>
+<fieldset><legend lang="en">2. Please be quiet. I ___ to the recording.</legend><label lang="en"><input type="radio" name="q1" value="0" required>listen</label><label lang="en"><input type="radio" name="q1" value="1" required>am listening</label><label lang="en"><input type="radio" name="q1" value="2" required>listens</label><p class="feedback" hidden></p></fieldset>
+<fieldset><legend lang="en">3. I ___ your point, but I disagree.</legend><label lang="en"><input type="radio" name="q2" value="0" required>am understanding</label><label lang="en"><input type="radio" name="q2" value="1" required>understands</label><label lang="en"><input type="radio" name="q2" value="2" required>understand</label><p class="feedback" hidden></p></fieldset>
+<fieldset><legend lang="en">4. We usually study at home, but this week we ___ in the library.</legend><label lang="en"><input type="radio" name="q3" value="0" required>are studying</label><label lang="en"><input type="radio" name="q3" value="1" required>study</label><label lang="en"><input type="radio" name="q3" value="2" required>studies</label><p class="feedback" hidden></p></fieldset>
+<fieldset><legend lang="en">5. The next train ___ at 7.15 every weekday.</legend><label lang="en"><input type="radio" name="q4" value="0" required>leave</label><label lang="en"><input type="radio" name="q4" value="1" required>leaves</label><label lang="en"><input type="radio" name="q4" value="2" required>is leaving</label><p class="feedback" hidden></p></fieldset>
+<fieldset><legend lang="en">6. Why ___ you ___ my coat right now?</legend><label lang="en"><input type="radio" name="q5" value="0" required>do / wear</label><label lang="en"><input type="radio" name="q5" value="1" required>are / wear</label><label lang="en"><input type="radio" name="q5" value="2" required>are / wearing</label><p class="feedback" hidden></p></fieldset><button>Chấm bài</button> <button type="reset">Làm lại</button><output id="score" aria-live="polite"></output></form></section>
+<section><h2>Tài khoản học sinh</h2><p>Bài học thử mở tự do. Đăng ký và lưu tiến độ chưa mở.</p></section></main>
+<script>
+const form = document.querySelector('#quiz');
+const score = document.querySelector('#score');
+const feedback = [...form.querySelectorAll('.feedback')];
+const answers = [{"key":0,"answer":"goes","why":"Usually chỉ thói quen. My sister đi với goes."},{"key":1,"answer":"am listening","why":"Hành động đang diễn ra. Dùng am listening."},{"key":2,"answer":"understand","why":"Understand chỉ trạng thái, thường dùng hiện tại đơn."},{"key":0,"answer":"are studying","why":"This week chỉ tình huống tạm thời. Dùng are studying."},{"key":1,"answer":"leaves","why":"Dùng hiện tại đơn cho lịch trình cố định."},{"key":2,"answer":"are / wearing","why":"Câu hỏi hiện tại tiếp diễn có dạng Why + are + you + V-ing?"}];
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const selections = new FormData(form);
+  let correct = 0;
+  answers.forEach(({key,answer,why}, index) => {
+    const isCorrect = selections.get('q' + index) === String(key);
+    if (isCorrect) correct++;
+    feedback[index].textContent = (isCorrect ? 'Đúng. ' : 'Đáp án: ' + answer + '. ') + why;
+    feedback[index].hidden = false;
+  });
+  score.textContent = 'Kết quả: ' + correct + '/' + answers.length;
+});
+form.addEventListener('reset', () => {
+  score.textContent = '';
+  feedback.forEach(item => { item.hidden = true; });
+});
+</script></html>
